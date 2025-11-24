@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+    id 'io.qameta.allure' version '2.11.2' // Плагин Allure
+}
+
+group = 'ru.netology'
+version = '1.0-SNAPSHOT'
+
+sourceCompatibility = 11 // Ваша версия Java
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5
+    testImplementation platform('org.junit:junit-bom:5.9.1')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // Selenide
+    testImplementation 'com.codeborne:selenide:6.17.2'
+
+    // Интеграция Allure с JUnit 5 и Selenide
+    testImplementation 'io.qameta.allure:allure-junit5:2.20.1'
+    testImplementation 'io.qameta.allure:allure-selenide:2.20.1'
+}
+
+test {
+    useJUnitPlatform()
+    // Включаем системные свойства для работы Allure
+    systemProperty 'junit.jupiter.extensions.autodetection.enabled', 'true'
+}
